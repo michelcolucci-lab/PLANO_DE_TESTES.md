@@ -1,66 +1,150 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     margin: 0;
-    padding: 0;
+    padding: 85px 20px 40px 20px; 
     background-color: #ffffff;
+    color: #1a1a1a;
 }
 
-/* BUG DE DESIGN: Header fixo cobrindo o topo da página sem padding no body */
 .top-bar {
     position: fixed;
     top: 0;
+    left: 0;
     width: 100%;
-    background-color: #f1f1f1;
+    background-color: #1e293b;
+    color: #ffffff;
     display: flex;
     justify-content: space-between;
-    padding: 10px;
+    align-items: center;
+    padding: 12px 24px;
+    z-index: 1000;
 }
 
-/* BUG DE USABILIDADE: Texto cinza super claro no fundo cinza claro */
+.top-bar h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
 .link-menu {
-    color: #e0e0e0;
+    color: #ffffff;
     text-decoration: none;
-    margin-right: 15px;
+    margin-left: 18px;
+    font-weight: bold;
+    font-size: 15px;
 }
 
-.texto-apagado {
-    color: #d3d3d3; /* Baixíssimo contraste */
-    font-size: 14px;
+.link-menu:hover {
+    text-decoration: underline;
+    color: #93c5fd;
+}
+
+.banner-promo {
+    margin-bottom: 20px;
+}
+
+.texto-destaque {
+    color: #374151;
+    font-size: 16px;
 }
 
 .cards-container {
     display: flex;
-    margin-top: 100px;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
 }
 
 .card {
-    border: 1px solid #ccc;
-    width: 500px; /* BUG DE DESIGN: Largura fixa quebra responsividade */
-    margin: 10px;
-    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 480px;
+    padding: 16px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
 }
 
-/* BUG DE PERFORMANCE E DESIGN: Carrega imagens gigantes sem max-width */
 .img-produto {
     width: 100%;
+    max-width: 100%;
     height: auto;
+    border-radius: 6px;
+    display: block;
+}
+
+.preco {
+    font-size: 18px;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+.acao-compra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.input-cupom {
+    padding: 10px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    font-size: 14px;
 }
 
 .btn-comprar {
-    background-color: yellow;
-    color: white; /* BUG DE CONTRASTE: Amarelo com texto branco */
+    background-color: #1d4ed8;
+    color: #ffffff;
     border: none;
+    border-radius: 4px;
     padding: 10px 20px;
+    font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
 }
 
-/* BUG DE USABILIDADE: Tabela com largura fixa gigantesca */
-.tabela-largura-fixa {
-    width: 1500px;
+.btn-comprar:hover {
+    background-color: #1e40af;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.secao-comparativo {
+    margin-top: 32px;
+}
+
+.tabela-responsiva {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabela-comparativa {
+    width: 100%;
+    min-width: 600px;
     border-collapse: collapse;
 }
 
-.tabela-largura-fixa th, .tabela-largura-fixa td {
-    border: 1px solid #000;
-    padding: 8px;
+.tabela-comparativa th,
+.tabela-comparativa td {
+    border: 1px solid #334155;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.tabela-comparativa th {
+    background-color: #f1f5f9;
+    color: #0f172a;
 }
